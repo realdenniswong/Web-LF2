@@ -1,12 +1,9 @@
-local style = require("touch-controls/style")
 local unlock = require("base/game/unlock")
-local screen = require("base/game/constants").screen
 local picker = {}
 
 -- Start with a nonmatching key to clear a partial entry, then send the actual cheat.
 local cheat = {presses = {0, 0x4c, 0x46, 0x32, 0xbe, 0x4e, 0x45, 0x54}}
 local cheat_button = {x = 12, y = 12, width = 128, height = 90}
-local style_button = {x = screen.width - 158, y = 12, width = 146, height = 62}
 
 local function hit(input, button)
     local x, y = input.pointer_x, input.pointer_y
@@ -29,9 +26,8 @@ function picker.extend(is_picking)
         local update, draw = screen_module.update, screen_module.draw
 
         function screen_module.update(state, input, context)
-            if input.click and is_picking(state) then
-                if hit(input, cheat_button) then unlock.observe(cheat)
-                elseif hit(input, style_button) then style.toggle() end
+            if input.click and is_picking(state) and hit(input, cheat_button) then
+                unlock.observe(cheat)
             end
             return update(state, input, context)
         end
@@ -41,7 +37,6 @@ function picker.extend(is_picking)
             if not is_picking(state) then return end
             local enabled = unlock.flags.characters == 1
             draw_button(context, cheat_button, "LF2.NET", enabled and "ON" or "OFF", enabled)
-            draw_button(context, style_button, "PAD STYLE", style.current():upper(), false)
         end
 
         return screen_module

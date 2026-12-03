@@ -20,16 +20,18 @@
       padding: env(safe-area-inset-top) env(safe-area-inset-right)
                env(safe-area-inset-bottom) env(safe-area-inset-left);
     }
+    html, body, main, canvas {
+      -webkit-user-select: none;
+      user-select: none;
+      -webkit-touch-callout: none;
+      -webkit-tap-highlight-color: transparent;
+    }
     /* SDL writes inline dimensions on high-density screens. Keep the canvas tied to the viewport. */
     canvas {
       display: block;
       width: 100% !important;
       height: 100% !important;
       touch-action: none;
-      -webkit-user-select: none;
-      user-select: none;
-      -webkit-touch-callout: none;
-      -webkit-tap-highlight-color: transparent;
     }
     canvas:focus { outline: none; }
     #launcher {
@@ -80,7 +82,18 @@
   const canvas = document.getElementById('canvas');
   const chooseButton = document.getElementById('choose');
   const progress = document.getElementById('progress');
-  canvas.addEventListener('contextmenu', event => event.preventDefault());
+  function preventGameGesture(event) {
+    if (launcher.hidden && event.cancelable) event.preventDefault();
+  }
+  // Stop browser press-and-hold behavior without stopping SDL from receiving the touch.
+  for (const name of ['touchstart', 'touchmove', 'touchend', 'selectstart', 'contextmenu', 'dragstart']) {
+    document.addEventListener(name, preventGameGesture, {capture: true, passive: false});
+  }
+  document.addEventListener('selectionchange', () => {
+    if (!launcher.hidden) return;
+    const selection = document.getSelection();
+    if (selection && !selection.isCollapsed) selection.removeAllRanges();
+  });
   let ready = false;
   let started = false;
   let downloading = false;
@@ -148,12 +161,11 @@
         const folder = '/touch-controls';
         try {
           Module.FS.mkdirTree(folder);
-          const files = ['smooth.manifest', 'control-mask.png', 'picker.lua', 'selection.lua', 'championship.lua', 'gamepad.lua', 'style.lua'];
+          const files = ['package.manifest', 'picker.lua', 'selection.lua', 'championship.lua', 'gamepad.lua'];
           await Promise.all(files.map(async name => {
-            const response = await fetch('touch-controls/' + name + '?v=4');
+            const response = await fetch('touch-controls/' + name + '?v=5');
             if (!response.ok) throw new Error(name + ' returned HTTP ' + response.status);
-            const target = name === 'smooth.manifest' ? 'package.manifest' : name;
-            Module.FS.writeFile(folder + '/' + target, new Uint8Array(await response.arrayBuffer()));
+            Module.FS.writeFile(folder + '/' + name, await response.text());
           }));
           args.push('--mod', folder);
         } catch (error) {
