@@ -2,10 +2,11 @@ local style = require("touch-controls/style")
 local screen = require("base/game/constants").screen
 
 local outline, ink, white, accent = 0x6c8bb5, 0x141f30, 0xecf5ff, 0x6cc1ff
+local action_row_bottom = 90
 local actions = {
-    c = {label = "Attack", fill = 0x74333e, border = 0xf48591, from = {188, 92, 44}, layout = {100, 90, 48}},
-    b = {label = "Jump", fill = 0x184c4f, border = 0x67ded2, from = {180, 186, 32}, layout = {100, 194, 42}},
-    f = {label = "Defense", fill = 0x294474, border = 0x93bbff, from = {282, 150, 32}, layout = {204, 143, 45}},
+    c = {label = "Attack", fill = 0x74333e, border = 0xf48591, from = {188, 92, 44}, layout = {278, action_row_bottom, 48}},
+    b = {label = "Jump", fill = 0x184c4f, border = 0x67ded2, from = {180, 186, 32}, layout = {174, action_row_bottom, 42}},
+    f = {label = "Defense", fill = 0x294474, border = 0x93bbff, from = {282, 150, 32}, layout = {70, action_row_bottom, 45}},
 }
 local directions = {{"u", 0, -1, "▲"}, {"r", 1, 0, "▶"}, {"d", 0, 1, "▼"}, {"l", -1, 0, "◀"}}
 local default_screen = {left = 0, top = 0, right = screen.width, bottom = screen.height}

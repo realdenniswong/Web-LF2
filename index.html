@@ -150,7 +150,7 @@
           Module.FS.mkdirTree(folder);
           const files = ['smooth.manifest', 'control-mask.png', 'picker.lua', 'selection.lua', 'championship.lua', 'gamepad.lua', 'style.lua'];
           await Promise.all(files.map(async name => {
-            const response = await fetch('touch-controls/' + name + '?v=3');
+            const response = await fetch('touch-controls/' + name + '?v=4');
             if (!response.ok) throw new Error(name + ' returned HTTP ' + response.status);
             const target = name === 'smooth.manifest' ? 'package.manifest' : name;
             Module.FS.writeFile(folder + '/' + target, new Uint8Array(await response.arrayBuffer()));
