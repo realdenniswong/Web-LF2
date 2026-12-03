@@ -12,7 +12,7 @@ python3 -m http.server 8000 --bind 127.0.0.1
 
 Open [http://127.0.0.1:8000/](http://127.0.0.1:8000/) and tap **Start game** to download the game data. You can also tap **Choose installer** and pick your copy of `LF2_v2.0a.exe` or `lf2_v20a_Setup.exe`. The selected installer stays in your browser. The launcher disappears when the game starts, and the game adjusts when you rotate your phone.
 
-On a touchscreen, tap **LF2.NET** at the upper left of the character picker, including 1-on-1 and 2-on-2 Championship, to toggle the hidden fighters. Use **Pad Style** at the upper right of the picker to switch between Clean and Classic controls. The browser remembers your style.
+On a touchscreen, tap **LF2.NET** at the upper left of the character picker, including 1-on-1 and 2-on-2 Championship, to toggle the hidden fighters. The three action buttons are **Attack**, **Jump**, and **Defense**. Use **Pad Style** at the upper right of the picker to switch between smooth Clean controls and the Classic style. The browser remembers your style.
 
 ## Publish on GitHub Pages
 
