@@ -14,6 +14,8 @@ Open [http://127.0.0.1:8000/](http://127.0.0.1:8000/) and tap **Start game** to 
 
 On a touchscreen, tap **LF2.NET** at the upper left of the character picker, including 1-on-1 and 2-on-2 Championship, to toggle the hidden fighters. The pixel controls put **Attack**, **Jump**, and **Defense** side by side at the lower right. You can hold the directional pad or buttons during play.
 
+Press a button on your connected controller to activate it. The first unassigned controller can drive Player 1 in character selection and during matches. Use the D-pad or left stick to move, **A / Cross** to attack or confirm, **B / Circle** to jump, and **X / Square** to defend. To assign a controller to another player or change the bindings, open **Control Settings** on the title screen.
+
 ## Publish on GitHub Pages
 
 1. Push this directory's contents to your repository's `main` branch. Keep `index.html`, `.nojekyll`, and the `openlf2.*` files in the repository root.

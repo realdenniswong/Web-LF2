@@ -139,6 +139,20 @@
       if (file && !installer.files.length) launch(file, false);
     }
   };
+  async function mountMod(args, name, files) {
+    const folder = '/' + name;
+    try {
+      Module.FS.mkdirTree(folder);
+      await Promise.all(files.map(async file => {
+        const response = await fetch(name + '/' + file + '?v=6');
+        if (!response.ok) throw new Error(file + ' returned HTTP ' + response.status);
+        Module.FS.writeFile(folder + '/' + file, await response.text());
+      }));
+      args.push('--mod', folder);
+    } catch (error) {
+      console.warn('Could not load ' + name + '.', error);
+    }
+  }
   async function launch(file, saveSelection) {
     if (!ready || started) return;
     started = true;
@@ -157,21 +171,11 @@
       Module.FS.mkdirTree('/data');
       Module.FS.writeFile('/data/LF2_v2.0a.exe', bytes);
       const args = ['--config-dir', '/data'];
+      const mods = [mountMod(args, 'web-controller', ['package.manifest', 'controls.lua'])];
       if (navigator.maxTouchPoints > 0) {
-        const folder = '/touch-controls';
-        try {
-          Module.FS.mkdirTree(folder);
-          const files = ['package.manifest', 'picker.lua', 'selection.lua', 'championship.lua', 'gamepad.lua'];
-          await Promise.all(files.map(async name => {
-            const response = await fetch('touch-controls/' + name + '?v=5');
-            if (!response.ok) throw new Error(name + ' returned HTTP ' + response.status);
-            Module.FS.writeFile(folder + '/' + name, await response.text());
-          }));
-          args.push('--mod', folder);
-        } catch (error) {
-          console.warn('Could not load the touchscreen controls add-on.', error);
-        }
+        mods.push(mountMod(args, 'touch-controls', ['package.manifest', 'picker.lua', 'selection.lua', 'championship.lua', 'gamepad.lua']));
       }
+      await Promise.all(mods);
       // Safari's accelerated renderer drops textures on the character selection screen.
       if (navigator.vendor === 'Apple Computer, Inc.') args.push('--renderer', 'software');
       Module.callMain(args);
